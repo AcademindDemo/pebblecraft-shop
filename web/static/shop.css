@@ -1,0 +1,14 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #2b2522; background: #faf7f2; }
+header { padding: 1rem 2rem; border-bottom: 1px solid #e6ded3; }
+.brand { font-weight: 700; color: inherit; text-decoration: none; margin-right: 0.5rem; }
+main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+.filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.filters a[aria-current] { font-weight: 700; }
+.mugs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.mugs li { background: #fff; border-radius: 0.75rem; padding: 1rem; }
+.price { font-weight: 600; }
+.checkout { display: grid; gap: 1rem; max-width: 24rem; }
+.checkout label { display: grid; gap: 0.25rem; }
+.error { color: #a12a1a; }
+.summary td:last-child { text-align: right; }
+.summary .total { font-weight: 700; }

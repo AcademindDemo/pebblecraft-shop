@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Checkout · Pebblecraft{% endblock %}
+{% block content %}
+<h1>{{ mug.name }}</h1>
+<p class="price">{{ mug.price_cents | cents }} each · free shipping from $50</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" class="checkout">
+  <label>Quantity <input type="number" name="quantity" value="1" min="1" max="20" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Order notes <textarea name="notes" maxlength="500"></textarea></label>
+  <div id="card-element"></div>
+  <input type="hidden" name="card_token">
+  <button type="submit">Place order</button>
+</form>
+<script src="https://payments.pebblecraftdev.com/js/v1/pay.js"></script>
+<script src="/static/checkout.js"></script>
+{% endblock %}

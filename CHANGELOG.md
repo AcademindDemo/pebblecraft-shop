@@ -1,0 +1,11 @@
+# Changelog
+
+## v1.4.0
+
+- Glaze colours on every mug
+- Order notes at checkout
+
+## v1.3.0
+
+- Stoneware and porcelain filters on the mug list
+- Free shipping from $50

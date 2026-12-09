@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="filters">
+  <a href="/" {% if not material %}aria-current="page"{% endif %}>All mugs</a>
+  <a href="/?material=stoneware" {% if material == "stoneware" %}aria-current="page"{% endif %}>Stoneware</a>
+  <a href="/?material=porcelain" {% if material == "porcelain" %}aria-current="page"{% endif %}>Porcelain</a>
+</nav>
+<ul class="mugs">
+  {% for mug in mugs %}
+  <li>
+    <h2>{{ mug.name }}</h2>
+    <p>{{ mug.material | capitalize }}, {{ mug.glaze }} glaze, {{ mug.capacity_ml }} ml</p>
+    <p class="price">{{ mug.price_cents | cents }}</p>
+    <a class="button" href="/checkout/{{ mug.id }}">Buy</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

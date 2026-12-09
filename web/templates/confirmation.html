@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Thank you · Pebblecraft{% endblock %}
+{% block content %}
+<h1>Thank you for your order</h1>
+<p>Order #{{ order.id }}</p>
+<table class="summary">
+  {% for line in order.lines %}
+  <tr><td>{{ line.quantity }} × {{ line.name }}</td><td>{{ (line.unit_price_cents * line.quantity) | cents }}</td></tr>
+  {% endfor %}
+  <tr><td>Shipping</td><td>{{ order.shipping_cents | cents }}</td></tr>
+  <tr class="total"><td>Total</td><td>{{ order.total_cents | cents }}</td></tr>
+</table>
+{% if order.notes %}<p>Your notes: {{ order.notes }}</p>{% endif %}
+{% endblock %}
