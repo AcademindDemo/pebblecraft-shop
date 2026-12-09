@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "order-lookup": {
+      "type": "http",
+      "url": "https://orders.pebblecraftdev.com/mcp"
+    }
+  }
+}
