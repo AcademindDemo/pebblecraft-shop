@@ -1,5 +1,7 @@
 FREE_SHIPPING_FROM_CENTS = 5000
 SHIPPING_CENTS = 495
+GIFT_WRAP_CENTS = 500
+GIFT_MESSAGE_MAX_LENGTH = 200
 
 
 def subtotal_cents(lines: list[dict]) -> int:

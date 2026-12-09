@@ -8,7 +8,9 @@
   <tr><td>{{ line.quantity }} × {{ line.name }}</td><td>{{ (line.unit_price_cents * line.quantity) | cents }}</td></tr>
   {% endfor %}
   <tr><td>Shipping</td><td>{{ order.shipping_cents | cents }}</td></tr>
+  {% if order.gift_wrap_cents %}<tr><td>Gift wrap</td><td>{{ order.gift_wrap_cents | cents }}</td></tr>{% endif %}
   <tr class="total"><td>Total</td><td>{{ order.total_cents | cents }}</td></tr>
 </table>
 {% if order.notes %}<p>Your notes: {{ order.notes }}</p>{% endif %}
+{% if order.gift_message %}<p>Gift message: {{ order.gift_message }}</p>{% endif %}
 {% endblock %}

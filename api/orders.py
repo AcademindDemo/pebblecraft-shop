@@ -11,6 +11,8 @@ def place_order(
     card_token: str,
     items: list[tuple[int, int]],
     notes: str = "",
+    gift_wrap: bool = False,
+    gift_message: str = "",
 ) -> dict:
     lines = []
     for mug_id, quantity in items:
@@ -26,13 +28,15 @@ def place_order(
 
     subtotal = pricing.subtotal_cents(lines)
     shipping = pricing.shipping_cents(subtotal)
-    total = subtotal + shipping
+    gift_wrap_cents = pricing.GIFT_WRAP_CENTS if gift_wrap else 0
+    gift_message = gift_message if gift_wrap else ""
+    total = subtotal + shipping + gift_wrap_cents
     charge_id = payments.charge(total, card_token, f"Pebblecraft order for {email}")
 
     cursor = conn.execute(
-        "INSERT INTO orders (email, subtotal_cents, shipping_cents, total_cents, charge_id, notes)"
-        " VALUES (?, ?, ?, ?, ?, ?)",
-        (email, subtotal, shipping, total, charge_id, notes),
+        "INSERT INTO orders (email, subtotal_cents, shipping_cents, total_cents, charge_id, notes,"
+        " gift_wrap_cents, gift_message) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (email, subtotal, shipping, total, charge_id, notes, gift_wrap_cents, gift_message),
     )
     order_id = cursor.lastrowid
     conn.executemany(
@@ -47,4 +51,6 @@ def place_order(
         "shipping_cents": shipping,
         "total_cents": total,
         "notes": notes,
+        "gift_wrap_cents": gift_wrap_cents,
+        "gift_message": gift_message,
     }

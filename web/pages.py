@@ -7,13 +7,15 @@ from fastapi.templating import Jinja2Templates
 from api import catalog, orders
 from api.db import Db
 from api.payments import PaymentError, Payments
-from api.pricing import format_cents
+from api.pricing import GIFT_MESSAGE_MAX_LENGTH, GIFT_WRAP_CENTS, format_cents
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
 
 templates = Jinja2Templates(directory=HERE / "templates")
 templates.env.filters["cents"] = format_cents
+templates.env.globals["GIFT_WRAP_CENTS"] = GIFT_WRAP_CENTS
+templates.env.globals["GIFT_MESSAGE_MAX_LENGTH"] = GIFT_MESSAGE_MAX_LENGTH
 
 router = APIRouter()
 
@@ -30,7 +32,9 @@ def checkout_form(request: Request, mug_id: int, conn: Db):
         mug = catalog.get_mug(conn, mug_id)
     except catalog.UnknownMug:
         raise HTTPException(status_code=404, detail="Mug not found")
-    return templates.TemplateResponse(request, "checkout.html", {"mug": mug, "error": None})
+    return templates.TemplateResponse(
+        request, "checkout.html", {"mug": mug, "error": None, "form": {}}
+    )
 
 
 @router.post("/checkout/{mug_id}")
@@ -43,6 +47,8 @@ def checkout_submit(
     conn: Db,
     payments: Payments,
     notes: Annotated[str, Form(max_length=500)] = "",
+    gift_wrap: Annotated[bool, Form()] = False,
+    gift_message: Annotated[str, Form(max_length=GIFT_MESSAGE_MAX_LENGTH)] = "",
 ):
     try:
         mug = catalog.get_mug(conn, mug_id)
@@ -53,11 +59,26 @@ def checkout_submit(
             card_token=card_token,
             items=[(mug_id, quantity)],
             notes=notes,
+            gift_wrap=gift_wrap,
+            gift_message=gift_message,
         )
     except catalog.UnknownMug:
         raise HTTPException(status_code=404, detail="Mug not found")
     except PaymentError as error:
         return templates.TemplateResponse(
-            request, "checkout.html", {"mug": mug, "error": str(error)}, status_code=402
+            request,
+            "checkout.html",
+            {
+                "mug": mug,
+                "error": str(error),
+                "form": {
+                    "quantity": quantity,
+                    "email": email,
+                    "notes": notes,
+                    "gift_wrap": gift_wrap,
+                    "gift_message": gift_message,
+                },
+            },
+            status_code=402,
         )
     return templates.TemplateResponse(request, "confirmation.html", {"order": order})

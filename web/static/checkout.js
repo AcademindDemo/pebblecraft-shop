@@ -1,5 +1,11 @@
 const form = document.querySelector("form.checkout");
-const card = PebblecraftPay.mountCard("#card-element");
+const giftWrap = form.querySelector("#gift-wrap");
+const giftMessage = form.querySelector("#gift-message-field");
+giftWrap.addEventListener("change", () => {
+  giftMessage.hidden = !giftWrap.checked;
+});
+
+const card =PebblecraftPay.mountCard("#card-element");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
