@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.0
+
+- Gift wrap option at checkout
+- Order-lookup MCP server
+
 ## v1.4.0
 
 - Glaze colours on every mug
